@@ -119,8 +119,11 @@ def load_data():
     csv_path = os.path.join(BASE_PATH, 'enhanced_dataset.csv')
     if os.path.exists(csv_path):
         df = pd.read_csv(csv_path)
-        # Create customer list from unique names
-        if 'customer_Name' in df.columns:
+        # Create customer list from unique customer IDs
+        if 'customer_ID' in df.columns and 'customer_Name' in df.columns:
+            customers = df[['customer_ID', 'customer_Name']].drop_duplicates().reset_index(drop=True)
+            customers = customers.rename(columns={'customer_ID': 'customer_id', 'customer_Name': 'customer_name'})
+        elif 'customer_Name' in df.columns:
             customers = df[['customer_Name']].drop_duplicates().reset_index(drop=True)
             customers['customer_id'] = range(1, len(customers) + 1)
             customers = customers.rename(columns={'customer_Name': 'customer_name'})
