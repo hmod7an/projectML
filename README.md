@@ -1,0 +1,95 @@
+# 🧵 Tailoring Management System
+
+## نظام إدارة الخياطة الذكي
+
+نظام متكامل لإدارة محلات الخياطة مع تنبؤات الذكاء الاصطناعي.
+
+---
+
+## 📊 المميزات الرئيسية
+
+### 1. لوحة القيادة (Dashboard)
+- إحصائيات فورية (الطلبات، الإيرادات، رضا العملاء)
+- رسوم بيانية تفاعلية
+- تحليل أنواع الطلبات والأنماط
+
+### 2. إدارة الطلبات مع AI
+- إضافة طلبات جديدة
+- **تنبؤات الذكاء الاصطناعي:**
+  - السعر المتوقع
+  - رضا العميل المتوقع (مع نسبة الثقة)
+- حفظ تلقائي في قاعدة البيانات
+
+### 3. تحليل SHAP
+- تفسير قرارات النموذج
+- أهمية كل ميزة في التنبؤ
+- رسوم بيانية تفاعلية
+
+---
+
+## 🚀 تشغيل التطبيق
+
+```bash
+# تثبيت المتطلبات
+pip install streamlit pandas numpy scikit-learn joblib plotly shap
+
+# تشغيل التطبيق
+cd tailoring_dashboard
+streamlit run app.py
+```
+
+---
+
+## 📁 هيكل الملفات
+
+```
+tailoring_dashboard/
+├── app.py                    # تطبيق Streamlit الرئيسي
+├── tailoring.db              # قاعدة بيانات SQLite
+├── tailoring_database.sql    # ملف SQL للتصدير
+├── enhanced_dataset.csv      # البيانات المحسنة
+├── satisfaction_model.pkl    # نموذج رضا العملاء
+├── price_model.pkl           # نموذج التسعير
+├── length_model.pkl          # نموذج الأبعاد
+├── shap_satisfaction.png     # تحليل SHAP للرضا
+├── shap_price.png            # تحليل SHAP للسعر
+└── screenshots/              # صور الواجهة
+```
+
+---
+
+## 📈 أداء النماذج
+
+| النموذج | النوع | الأداء |
+|---------|-------|--------|
+| رضا العملاء | Classification | **97.70%** Accuracy |
+| التسعير | Regression | **R² = 0.999** |
+| الأبعاد | Regression | **R² = 0.916** |
+
+---
+
+## 🔗 الرابط المباشر
+
+https://8501-il45awyg8mtgy2z6uuffs-d0b652b3.sg1.manus.computer
+
+---
+
+## 👥 فريق العمل
+
+COE305 Machine Learning Project
+
+---
+
+## 📝 ملاحظات للتقرير
+
+### Bonus Points:
+
+**1. User Interface (2 points)**
+- تطبيق Streamlit تفاعلي
+- 6 صفحات (Dashboard, New Order, Orders, Customers, AI Analysis, SHAP)
+- رابط مباشر للتجربة
+
+**2. SHAP Analysis (2 points)**
+- تحليل SHAP لنموذج الرضا والتسعير
+- رسوم بيانية توضيحية
+- تفسير أهمية الميزات
